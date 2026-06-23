@@ -1,0 +1,1177 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Geografia — Da Guerra Fria à Globalização | Dossiê de Estudo</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Spectral:ital,wght@0,400;0,500;0,600;0,700;1,400;1,500&family=Public+Sans:wght@400;500;600;700;800&family=IBM+Plex+Mono:wght@400;500;600&display=swap" rel="stylesheet">
+<style>
+/* ============================================================
+   TOKENS
+   ============================================================ */
+:root{
+  --paper:#F2EFE6;
+  --surface:#FBFAF4;
+  --surface-2:#E7E3D4;
+  --ink:#192233;
+  --ink-soft:#5B5A4E;
+  --petrol:#2C5F6F;
+  --petrol-deep:#1F4450;
+  --brick:#8C3B2E;
+  --brick-soft:#B05A45;
+  --brass:#92691F;
+  --brass-bright:#B8862C;
+  --line:rgba(25,34,51,0.16);
+  --shadow:rgba(25,34,51,0.12);
+  --radius:10px;
+  --serif:'Spectral',Georgia,serif;
+  --sans:'Public Sans',-apple-system,BlinkMacSystemFont,sans-serif;
+  --mono:'IBM Plex Mono',ui-monospace,monospace;
+}
+:root[data-theme="dark"]{
+  --paper:#121A26;
+  --surface:#1A2433;
+  --surface-2:#202B3D;
+  --ink:#ECE7D8;
+  --ink-soft:#A6A998;
+  --petrol:#74BBCE;
+  --petrol-deep:#4D97AC;
+  --brick:#E08E72;
+  --brick-soft:#C66B50;
+  --brass:#E0B354;
+  --brass-bright:#F0C868;
+  --line:rgba(236,231,216,0.16);
+  --shadow:rgba(0,0,0,0.4);
+}
+
+/* ============================================================
+   RESET & BASE
+   ============================================================ */
+*,*::before,*::after{box-sizing:border-box;}
+html{scroll-behavior:smooth;}
+body{
+  margin:0;
+  background:var(--paper);
+  color:var(--ink);
+  font-family:var(--sans);
+  font-size:16px;
+  line-height:1.65;
+  transition:background .4s ease, color .4s ease;
+  -webkit-font-smoothing:antialiased;
+}
+h1,h2,h3,h4{
+  font-family:var(--serif);
+  font-weight:600;
+  line-height:1.2;
+  margin:0 0 .5em;
+  color:var(--ink);
+}
+p{margin:0 0 1em;}
+a{color:var(--petrol-deep);text-decoration-thickness:1.5px;}
+:root[data-theme="dark"] a{color:var(--petrol);}
+strong{color:var(--ink);font-weight:700;}
+small,.mono{font-family:var(--mono);}
+ul{margin:0 0 1em;padding-left:1.25em;}
+li{margin-bottom:.4em;}
+button{font-family:inherit;cursor:pointer;}
+:focus-visible{outline:2px solid var(--brass-bright);outline-offset:3px;border-radius:4px;}
+
+/* subtle paper grain */
+body::before{
+  content:"";
+  position:fixed;inset:0;
+  pointer-events:none;
+  z-index:1;
+  opacity:.5;
+  mix-blend-mode:overlay;
+  background-image:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='120' height='120'%3E%3Cfilter id='n'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='0.9' numOctaves='2' stitchTiles='stitch'/%3E%3C/filter%3E%3Crect width='100%25' height='100%25' filter='url(%23n)' opacity='0.05'/%3E%3C/svg%3E");
+}
+
+/* ============================================================
+   MASTHEAD
+   ============================================================ */
+.masthead{
+  position:relative;z-index:2;
+  max-width:980px;margin:0 auto;
+  padding:28px 24px 18px;
+  text-align:center;
+}
+.masthead-top{
+  display:flex;justify-content:space-between;align-items:center;
+  margin-bottom:18px;
+}
+.stamp{
+  font-family:var(--mono);
+  font-size:11px;letter-spacing:.12em;
+  text-transform:uppercase;
+  color:var(--brick-soft);
+  border:1.5px solid var(--brick-soft);
+  padding:4px 10px;border-radius:3px;
+  transform:rotate(-2deg);
+  white-space:nowrap;
+}
+.theme-toggle{
+  width:52px;height:30px;border-radius:30px;
+  background:var(--surface-2);
+  border:1.5px solid var(--line);
+  position:relative;
+  transition:background .3s;
+  flex-shrink:0;
+}
+.theme-toggle .knob{
+  position:absolute;top:2px;left:2px;
+  width:23px;height:23px;border-radius:50%;
+  background:var(--brass-bright);
+  transition:transform .35s cubic-bezier(.65,0,.35,1), background .35s;
+  display:flex;align-items:center;justify-content:center;
+  font-size:13px;
+}
+:root[data-theme="dark"] .theme-toggle .knob{transform:translateX(20px);background:var(--petrol);}
+.eyebrow{
+  font-family:var(--mono);font-size:12px;letter-spacing:.12em;
+  text-transform:uppercase;color:var(--ink-soft);margin-bottom:10px;
+  display:block;
+}
+.masthead h1{
+  font-size:clamp(28px,5vw,46px);
+  letter-spacing:-.01em;
+}
+.masthead-sub{
+  color:var(--ink-soft);
+  font-size:15px;
+  max-width:560px;margin:0 auto;
+}
+.exam-badge{
+  display:inline-flex;align-items:center;gap:8px;
+  margin-top:14px;padding:7px 14px;
+  background:var(--surface);border:1px solid var(--line);
+  border-radius:30px;font-size:13px;color:var(--ink-soft);
+}
+.exam-badge b{color:var(--brick-soft);font-family:var(--mono);}
+
+/* ============================================================
+   HERO GRAPHIC — bipolar → multipolar
+   ============================================================ */
+.hero-graphic{
+  max-width:760px;margin:22px auto 6px;
+  background:var(--surface);border:1px solid var(--line);
+  border-radius:14px;padding:18px 18px 8px;
+  box-shadow:0 10px 30px -10px var(--shadow);
+}
+#worldGraphic{width:100%;height:auto;display:block;}
+.globe{fill:none;stroke:var(--line);stroke-width:1.5;}
+.globe-grid{fill:none;stroke:var(--line);stroke-width:1;}
+.node-label{font-family:var(--mono);font-size:13px;font-weight:600;fill:var(--paper);text-anchor:middle;}
+.node-sub{font-family:var(--mono);font-size:9px;fill:var(--paper);text-anchor:middle;opacity:.85;}
+.node circle{transition:transform .9s cubic-bezier(.65,0,.35,1), opacity .6s ease, fill .6s ease, r .9s ease;}
+.node g.shift{transition:transform .9s cubic-bezier(.65,0,.35,1), opacity .6s ease;}
+.node-eua circle{fill:var(--petrol);}
+.node-urss circle{fill:var(--brick);}
+.node-ue circle{fill:var(--brass-bright);}
+.node-china circle{fill:var(--brick-soft);}
+.node-russia circle{fill:var(--ink-soft);}
+.node-outros circle{fill:var(--petrol-deep);}
+
+#worldGraphic .node-eua{transform:translate(150px,190px);}
+#worldGraphic .node-urss{transform:translate(490px,190px);}
+#worldGraphic .node-ue{transform:translate(300px,95px);opacity:0;}
+#worldGraphic .node-china{transform:translate(460px,130px);opacity:0;}
+#worldGraphic .node-russia{transform:translate(480px,255px);opacity:0;}
+#worldGraphic .node-outros{transform:translate(210px,265px);opacity:0;}
+
+#worldGraphic[data-state="multi"] .node-eua{transform:translate(150px,125px);}
+#worldGraphic[data-state="multi"] .node-urss{transform:translate(490px,190px) scale(.5);opacity:0;}
+#worldGraphic[data-state="multi"] .node-ue{transform:translate(300px,95px);opacity:1;}
+#worldGraphic[data-state="multi"] .node-china{transform:translate(460px,130px);opacity:1;}
+#worldGraphic[data-state="multi"] .node-russia{transform:translate(480px,255px);opacity:1;}
+#worldGraphic[data-state="multi"] .node-outros{transform:translate(210px,265px);opacity:1;}
+
+.tension-line{stroke:var(--brick);stroke-width:3;stroke-dasharray:6 5;fill:none;opacity:1;transition:opacity .5s ease;}
+#worldGraphic[data-state="multi"] .tension-line{opacity:0;}
+.net-line{stroke:var(--brass);stroke-width:1.4;fill:none;opacity:0;transition:opacity .6s ease .3s;}
+#worldGraphic[data-state="multi"] .net-line{opacity:.7;}
+
+.graphic-controls{
+  display:flex;gap:8px;justify-content:center;flex-wrap:wrap;
+  margin:10px 0 14px;
+}
+.graphic-controls button{
+  font-family:var(--mono);font-size:12px;
+  padding:8px 14px;border-radius:30px;
+  border:1.5px solid var(--line);background:var(--surface-2);
+  color:var(--ink-soft);transition:all .25s;
+}
+.graphic-controls button.active{
+  background:var(--petrol-deep);color:#fff;border-color:var(--petrol-deep);
+}
+:root[data-theme="dark"] .graphic-controls button.active{background:var(--petrol);color:var(--ink);}
+.graphic-caption{
+  text-align:center;font-size:13.5px;color:var(--ink-soft);
+  padding-bottom:14px;min-height:38px;
+}
+
+/* ============================================================
+   TABS / NAV
+   ============================================================ */
+.tabs{
+  position:sticky;top:0;z-index:10;
+  display:flex;gap:4px;overflow-x:auto;
+  padding:10px 16px;
+  background:var(--paper);border-bottom:1px solid var(--line);
+  scrollbar-width:thin;
+}
+.tabs::-webkit-scrollbar{height:5px;}
+.tabs::-webkit-scrollbar-thumb{background:var(--line);border-radius:5px;}
+.tab{
+  flex-shrink:0;
+  font-family:var(--sans);font-weight:600;font-size:13.5px;
+  padding:9px 16px;border-radius:8px;
+  border:1px solid transparent;background:none;color:var(--ink-soft);
+  transition:all .2s;white-space:nowrap;
+}
+.tab:hover{background:var(--surface-2);color:var(--ink);}
+.tab.active{background:var(--ink);color:var(--paper);}
+:root[data-theme="dark"] .tab.active{background:var(--brass);color:#1a1305;}
+
+/* ============================================================
+   LAYOUT / PANELS
+   ============================================================ */
+main{max-width:980px;margin:0 auto;padding:30px 22px 80px;position:relative;z-index:2;}
+.panel{display:none;}
+.panel.active{display:block;}
+.panel-head{margin-bottom:26px;border-bottom:2px solid var(--line);padding-bottom:16px;}
+.panel-head .eyebrow{margin-bottom:4px;}
+.panel-head h2{font-size:clamp(24px,4vw,34px);}
+.panel-head p{color:var(--ink-soft);font-size:15px;max-width:640px;}
+
+.reveal{opacity:0;transform:translateY(14px);}
+.animate .reveal{
+  animation:fadeUp .6s cubic-bezier(.2,.8,.2,1) forwards;
+  animation-delay:calc(var(--i,0) * 70ms);
+}
+@keyframes fadeUp{to{opacity:1;transform:translateY(0);}}
+
+h3.section-title{
+  font-size:19px;margin-top:42px;margin-bottom:14px;
+  display:flex;align-items:center;gap:10px;
+  color:var(--petrol-deep);
+}
+:root[data-theme="dark"] h3.section-title{color:var(--petrol);}
+h3.section-title::before{
+  content:"";width:22px;height:2px;background:var(--brass);flex-shrink:0;
+}
+h4{font-size:16px;margin-top:0;}
+
+.card{
+  background:var(--surface);border:1px solid var(--line);
+  border-radius:var(--radius);padding:18px 20px;
+  box-shadow:0 1px 0 var(--shadow);
+}
+.grid{display:grid;gap:14px;}
+.grid-2{grid-template-columns:repeat(2,1fr);}
+.grid-3{grid-template-columns:repeat(3,1fr);}
+.grid-4{grid-template-columns:repeat(4,1fr);}
+@media (max-width:760px){.grid-2,.grid-3,.grid-4{grid-template-columns:1fr 1fr;}}
+@media (max-width:520px){.grid-2,.grid-3,.grid-4{grid-template-columns:1fr;}}
+
+.callout{
+  border-left:3px solid var(--brass);
+  background:var(--surface-2);
+  padding:14px 18px;border-radius:0 8px 8px 0;
+  margin:18px 0;font-size:15px;
+}
+.callout b{color:var(--brick-soft);}
+.callout.key{border-left-color:var(--brick-soft);}
+
+table{width:100%;border-collapse:collapse;margin:14px 0;font-size:14.5px;}
+th,td{padding:10px 12px;text-align:left;border-bottom:1px solid var(--line);}
+th{font-family:var(--mono);font-size:12px;text-transform:uppercase;letter-spacing:.05em;color:var(--ink-soft);}
+tr:last-child td{border-bottom:none;}
+
+.tag-row{display:flex;flex-wrap:wrap;gap:7px;margin:10px 0;}
+.tag{
+  font-family:var(--mono);font-size:12px;padding:4px 10px;
+  border-radius:20px;border:1px solid var(--line);background:var(--surface-2);
+  color:var(--ink-soft);
+}
+
+/* opposition columns (capitalismo x socialismo) */
+.versus{display:grid;grid-template-columns:1fr auto 1fr;gap:14px;align-items:start;margin:18px 0;}
+.versus .vs-card{padding:16px 18px;border-radius:10px;}
+.versus .vs-card.cap{background:color-mix(in srgb, var(--petrol) 12%, var(--surface));border:1px solid var(--petrol);}
+.versus .vs-card.soc{background:color-mix(in srgb, var(--brick) 12%, var(--surface));border:1px solid var(--brick);}
+.versus .vs-mid{align-self:center;font-family:var(--mono);font-weight:700;color:var(--ink-soft);}
+.versus h4{font-family:var(--mono);text-transform:uppercase;font-size:13px;letter-spacing:.06em;}
+.versus .vs-card.cap h4{color:var(--petrol-deep);}
+.versus .vs-card.soc h4{color:var(--brick-soft);}
+:root[data-theme="dark"] .versus .vs-card.cap h4{color:var(--petrol);}
+@media (max-width:600px){.versus{grid-template-columns:1fr;}.versus .vs-mid{display:none;}}
+
+/* ============================================================
+   TIMELINE
+   ============================================================ */
+.timeline{list-style:none;padding:0;margin:24px 0;position:relative;}
+.timeline::before{
+  content:"";position:absolute;left:74px;top:6px;bottom:6px;width:2px;
+  background:repeating-linear-gradient(to bottom, var(--brass) 0 6px, transparent 6px 12px);
+}
+.t-item{display:grid;grid-template-columns:74px 1fr;gap:18px;margin-bottom:18px;position:relative;}
+.t-year{
+  font-family:var(--mono);font-weight:600;font-size:13px;color:var(--brick-soft);
+  text-align:right;padding-right:18px;position:relative;
+}
+.t-year::after{
+  content:"";position:absolute;right:-5px;top:6px;width:9px;height:9px;border-radius:50%;
+  background:var(--brass);border:2px solid var(--paper);
+}
+.t-card{background:var(--surface);border:1px solid var(--line);border-radius:8px;padding:12px 16px;}
+.t-card h4{font-size:14.5px;margin-bottom:4px;}
+.t-card p{font-size:14px;color:var(--ink-soft);margin:0;}
+@media (max-width:560px){
+  .timeline::before{left:50px;}
+  .t-item{grid-template-columns:50px 1fr;gap:10px;}
+  .t-year{font-size:11px;padding-right:10px;}
+}
+
+/* ============================================================
+   FLASHCARDS (flip)
+   ============================================================ */
+.flash-toolbar{display:flex;gap:10px;margin-bottom:16px;flex-wrap:wrap;align-items:center;}
+.flash-toolbar input{
+  flex:1;min-width:180px;padding:10px 14px;border-radius:8px;
+  border:1px solid var(--line);background:var(--surface);color:var(--ink);font-size:14px;
+}
+.flash-count{font-family:var(--mono);font-size:12px;color:var(--ink-soft);white-space:nowrap;}
+.flip-grid{display:grid;grid-template-columns:repeat(3,1fr);gap:14px;}
+@media (max-width:760px){.flip-grid{grid-template-columns:repeat(2,1fr);}}
+@media (max-width:480px){.flip-grid{grid-template-columns:1fr;}}
+.flip-card{perspective:1200px;height:150px;}
+.flip-inner{
+  position:relative;width:100%;height:100%;
+  transition:transform .55s cubic-bezier(.4,.2,.2,1);transform-style:preserve-3d;cursor:pointer;
+}
+.flip-card.flipped .flip-inner{transform:rotateY(180deg);}
+.flip-face{
+  position:absolute;inset:0;border-radius:10px;
+  display:flex;flex-direction:column;align-items:center;justify-content:center;
+  text-align:center;padding:14px;backface-visibility:hidden;
+  border:1px solid var(--line);
+}
+.flip-front{background:var(--surface);}
+.flip-front .flip-tag{font-family:var(--mono);font-size:10px;color:var(--brass);text-transform:uppercase;letter-spacing:.08em;margin-bottom:6px;}
+.flip-front .flip-term{font-family:var(--serif);font-weight:600;font-size:16px;}
+.flip-back{background:var(--petrol-deep);color:#F4F2E8;transform:rotateY(180deg);font-size:13px;line-height:1.5;}
+:root[data-theme="dark"] .flip-back{background:var(--surface-2);color:var(--ink);border-color:var(--petrol);}
+.flip-hint{font-size:11px;color:var(--ink-soft);opacity:.7;margin-top:4px;}
+
+/* ============================================================
+   ACCORDION (details)
+   ============================================================ */
+details.acc{
+  background:var(--surface);border:1px solid var(--line);border-radius:8px;
+  margin-bottom:10px;overflow:hidden;
+}
+details.acc summary{
+  list-style:none;padding:14px 18px;cursor:pointer;font-weight:600;
+  display:flex;justify-content:space-between;align-items:center;gap:10px;font-size:14.5px;
+}
+details.acc summary::-webkit-details-marker{display:none;}
+details.acc .chev{transition:transform .3s;font-family:var(--mono);color:var(--brass);flex-shrink:0;}
+details.acc[open] .chev{transform:rotate(90deg);}
+details.acc .acc-body{padding:0 18px 16px;font-size:14.5px;color:var(--ink-soft);border-top:1px solid var(--line);padding-top:12px;}
+
+/* ============================================================
+   QUIZ
+   ============================================================ */
+.quiz-score{
+  display:flex;justify-content:space-between;align-items:center;
+  background:var(--surface-2);border-radius:8px;padding:10px 16px;margin-bottom:18px;
+  font-family:var(--mono);font-size:13px;
+}
+.quiz-score button{
+  font-family:var(--sans);font-size:12.5px;font-weight:600;padding:6px 12px;
+  border-radius:6px;border:1px solid var(--line);background:var(--surface);color:var(--ink-soft);
+}
+.q-item{background:var(--surface);border:1px solid var(--line);border-radius:10px;padding:16px 18px;margin-bottom:14px;}
+.q-item .q-text{font-weight:600;margin-bottom:12px;font-size:15px;}
+.q-opts{display:grid;gap:8px;}
+.q-opt{
+  text-align:left;padding:10px 14px;border-radius:7px;border:1px solid var(--line);
+  background:var(--paper);color:var(--ink);font-size:14px;transition:all .2s;
+}
+.q-opt:hover:not(:disabled){border-color:var(--petrol);}
+.q-opt.correct{background:color-mix(in srgb, var(--petrol) 22%, var(--surface));border-color:var(--petrol);font-weight:600;}
+.q-opt.wrong{background:color-mix(in srgb, var(--brick) 18%, var(--surface));border-color:var(--brick);}
+.q-explain{margin-top:10px;font-size:13.5px;color:var(--ink-soft);background:var(--surface-2);padding:10px 14px;border-radius:7px;display:none;}
+.q-explain.show{display:block;}
+
+/* ============================================================
+   SLIDERS (IDH / GINI)
+   ============================================================ */
+.slider-box{background:var(--surface);border:1px solid var(--line);border-radius:10px;padding:18px 20px;margin:14px 0;}
+.slider-readout{display:flex;justify-content:space-between;align-items:baseline;margin-bottom:6px;}
+.slider-readout .val{font-family:var(--mono);font-size:26px;font-weight:600;color:var(--brick-soft);}
+input[type=range]{
+  width:100%;height:6px;border-radius:6px;background:var(--surface-2);
+  -webkit-appearance:none;appearance:none;margin:10px 0;
+}
+input[type=range]::-webkit-slider-thumb{
+  -webkit-appearance:none;width:20px;height:20px;border-radius:50%;
+  background:var(--brass-bright);border:3px solid var(--surface);cursor:pointer;box-shadow:0 0 0 1px var(--line);
+}
+input[type=range]::-moz-range-thumb{
+  width:20px;height:20px;border-radius:50%;background:var(--brass-bright);border:3px solid var(--surface);cursor:pointer;
+}
+.slider-desc{font-size:13.5px;color:var(--ink-soft);min-height:40px;}
+.preset-row{display:flex;gap:8px;flex-wrap:wrap;margin-top:10px;}
+.preset-row button{
+  font-size:12px;font-family:var(--mono);padding:6px 11px;border-radius:20px;
+  border:1px solid var(--line);background:var(--surface-2);color:var(--ink-soft);
+}
+.preset-row button:hover{border-color:var(--brass);color:var(--ink);}
+
+/* ============================================================
+   FLOW CHIPS (resumo geral reasoning chain)
+   ============================================================ */
+.flow{display:flex;flex-wrap:wrap;gap:0;align-items:center;margin:18px 0;font-size:13.5px;}
+.flow .chip{
+  background:var(--surface);border:1px solid var(--line);border-radius:20px;
+  padding:8px 14px;font-weight:600;white-space:nowrap;
+}
+.flow .arrow{padding:0 8px;color:var(--brass);font-weight:700;}
+
+/* quick-jump chips */
+.jump-row{display:flex;flex-wrap:wrap;gap:8px;margin:18px 0 28px;}
+.jump-row button{
+  font-size:13px;font-weight:600;padding:9px 15px;border-radius:8px;
+  border:1px solid var(--line);background:var(--surface);color:var(--ink-soft);transition:.2s;
+}
+.jump-row button:hover{background:var(--ink);color:var(--paper);}
+
+/* ============================================================
+   FOOTER / CREDITS
+   ============================================================ */
+.credits-card{
+  background:var(--surface);border:1px solid var(--line);border-radius:14px;
+  padding:32px;text-align:center;
+}
+.credits-card .stamp-big{
+  display:inline-block;font-family:var(--mono);font-size:12px;letter-spacing:.12em;
+  color:var(--brick-soft);border:1.5px solid var(--brick-soft);padding:5px 14px;border-radius:4px;
+  transform:rotate(-2deg);margin-bottom:18px;
+}
+.credits-card h3{font-size:24px;}
+.credits-card .insta{
+  display:inline-flex;align-items:center;gap:7px;margin-top:6px;
+  font-family:var(--mono);font-size:14px;color:var(--petrol-deep);text-decoration:none;
+  border-bottom:1.5px solid var(--petrol-deep);padding-bottom:1px;
+}
+:root[data-theme="dark"] .credits-card .insta{color:var(--petrol);border-color:var(--petrol);}
+.credits-divider{width:60px;height:2px;background:var(--brass);margin:22px auto;}
+.credits-card .prof{font-size:14px;color:var(--ink-soft);max-width:480px;margin:0 auto 6px;}
+.credits-card .legal{font-size:12.5px;color:var(--ink-soft);opacity:.8;max-width:520px;margin:18px auto 0;line-height:1.6;}
+
+@media (prefers-reduced-motion: reduce){
+  *,*::before,*::after{animation-duration:.001ms !important;animation-iteration-count:1 !important;transition-duration:.001ms !important;scroll-behavior:auto !important;}
+}
+</style>
+</head>
+<body>
+
+<header class="masthead">
+  <div class="masthead-top">
+    <span class="stamp">Dossiê de estudo</span>
+    <button id="themeToggle" class="theme-toggle" aria-label="Alternar modo claro/escuro" title="Alternar modo claro/escuro">
+      <span class="knob">☀️</span>
+    </button>
+  </div>
+  <span class="eyebrow">Geografia · Revisão para a prova</span>
+  <h1>Da Guerra Fria à Globalização</h1>
+  <p class="masthead-sub">Tudo o que cai na prova: Guerra Fria, Pós-Guerra Fria, Globalização, Desenvolvimento e Indicadores — reunido, organizado e explicado em um só lugar.</p>
+  <span class="exam-badge">📌 Conteúdo cobrado: <b>Geografia — Cap. I a IV</b></span>
+</header>
+
+<div class="hero-graphic">
+  <svg id="worldGraphic" data-state="cold" viewBox="0 0 640 380" xmlns="http://www.w3.org/2000/svg" role="img" aria-label="Diagrama animado mostrando a transição do mundo bipolar da Guerra Fria para o mundo multipolar do Pós-Guerra Fria">
+    <circle class="globe" cx="320" cy="190" r="150"/>
+    <ellipse class="globe-grid" cx="320" cy="190" rx="60" ry="150"/>
+    <ellipse class="globe-grid" cx="320" cy="190" rx="115" ry="150"/>
+    <line class="globe-grid" x1="170" y1="190" x2="470" y2="190"/>
+    <path class="globe-grid" d="M178,130 Q320,108 462,130"/>
+    <path class="globe-grid" d="M178,250 Q320,272 462,250"/>
+
+    <line class="net-line" x1="150" y1="125" x2="300" y2="95"/>
+    <line class="net-line" x1="300" y1="95" x2="460" y2="130"/>
+    <line class="net-line" x1="460" y1="130" x2="480" y2="255"/>
+    <line class="net-line" x1="150" y1="125" x2="210" y2="265"/>
+    <path class="tension-line" d="M205,190 L255,162 L300,212 L345,162 L390,212 L435,190"/>
+
+    <g class="node node-eua"><circle r="46"/><text class="node-label" y="-2">EUA</text><text class="node-sub" y="14">Capitalismo</text></g>
+    <g class="node node-urss"><circle r="46"/><text class="node-label" y="-2">URSS</text><text class="node-sub" y="14">Socialismo</text></g>
+    <g class="node node-ue"><circle r="34"/><text class="node-label" y="-1" style="font-size:11px;">UE</text></g>
+    <g class="node node-china"><circle r="38"/><text class="node-label" y="-1" style="font-size:11px;">China</text></g>
+    <g class="node node-russia"><circle r="26"/><text class="node-label" y="-1" style="font-size:9.5px;">Rússia</text></g>
+    <g class="node node-outros"><circle r="24"/><text class="node-label" y="-1" style="font-size:8.5px;">BRICS/G20</text></g>
+  </svg>
+  <div class="graphic-controls">
+    <button id="btnCold" class="active" onclick="setWorldState('cold')">1947–1991 · Guerra Fria</button>
+    <button id="btnMulti" onclick="setWorldState('multi')">1991–hoje · Pós-Guerra Fria</button>
+  </div>
+  <p class="graphic-caption" id="graphicCaption">Mundo <strong>bipolar</strong>: dois polos de poder (EUA × URSS) concentram a disputa militar, política e ideológica do planeta.</p>
+</div>
+
+<nav class="tabs" id="tabs">
+  <button class="tab active" data-target="resumo">Resumo Geral</button>
+  <button class="tab" data-target="guerrafria">I · Guerra Fria</button>
+  <button class="tab" data-target="posguerrafria">II · Pós-Guerra Fria</button>
+  <button class="tab" data-target="globalizacao">III · Globalização</button>
+  <button class="tab" data-target="desenvolvimento">IV · Desenvolvimento</button>
+  <button class="tab" data-target="glossario">Glossário</button>
+  <button class="tab" data-target="revisao">Revisão &amp; Quiz</button>
+  <button class="tab" data-target="creditos">Créditos</button>
+</nav>
+
+<main>
+
+<!-- ===================== RESUMO GERAL ===================== -->
+<section id="resumo" class="panel active">
+  <div class="panel-head reveal" style="--i:0">
+    <span class="eyebrow">Tudo que você precisa saber</span>
+    <h2>Resumo Geral da Prova</h2>
+    <p>O fio condutor de toda a matéria é uma corrente de causa e efeito. Entenda essa lógica e a maioria das questões fica fácil — mesmo as que você nunca viu antes.</p>
+  </div>
+
+  <h3 class="section-title reveal" style="--i:1">A linha de raciocínio da prova</h3>
+  <div class="flow reveal" style="--i:2">
+    <span class="chip">Bretton Woods / ONU (1944-45)</span><span class="arrow">→</span>
+    <span class="chip">Guerra Fria bipolar (1947-91)</span><span class="arrow">→</span>
+    <span class="chip">Fim da URSS (1991)</span><span class="arrow">→</span>
+    <span class="chip">Pós-Guerra Fria multipolar</span><span class="arrow">→</span>
+    <span class="chip">Globalização intensificada</span><span class="arrow">→</span>
+    <span class="chip">Desigualdades (DIT / Norte-Sul)</span><span class="arrow">→</span>
+    <span class="chip">Desenvolvimento sustentável (IDH/Gini/ODS)</span>
+  </div>
+  <p class="callout key reveal" style="--i:3"><b>Frase-chave para qualquer questão de conexão:</b> "O fim da Guerra Fria eliminou as barreiras ideológicas ao capitalismo, que se tornou hegemônico e intensificou a globalização — e essa globalização gera tanto desenvolvimento quanto desigualdade, o que justifica a busca por indicadores (IDH, Gini) e metas (ODS) de desenvolvimento sustentável."</p>
+
+  <h3 class="section-title reveal" style="--i:4">Pule direto para um capítulo</h3>
+  <div class="jump-row reveal" style="--i:5">
+    <button onclick="switchTab('guerrafria')">I · Guerra Fria →</button>
+    <button onclick="switchTab('posguerrafria')">II · Pós-Guerra Fria →</button>
+    <button onclick="switchTab('globalizacao')">III · Globalização →</button>
+    <button onclick="switchTab('desenvolvimento')">IV · Desenvolvimento →</button>
+    <button onclick="switchTab('revisao')">Quiz de treino →</button>
+  </div>
+
+  <h3 class="section-title reveal" style="--i:6">Tabela-mestra: Guerra Fria × Pós-Guerra Fria</h3>
+  <div class="reveal" style="--i:7">
+  <table>
+    <tr><th>Guerra Fria (1947–1991)</th><th>Pós-Guerra Fria (1991–hoje)</th></tr>
+    <tr><td>Antiga Ordem Mundial</td><td>Nova Ordem Mundial</td></tr>
+    <tr><td>Mundo <b>bipolar</b> (bélico)</td><td>Mundo <b>multipolar</b> (bélico e econômico)</td></tr>
+    <tr><td>Capitalismo × Socialismo</td><td>Hegemonia do capitalismo</td></tr>
+    <tr><td>Conflito Leste × Oeste</td><td>Divisão Norte × Sul</td></tr>
+  </table>
+  </div>
+
+  <h3 class="section-title reveal" style="--i:8">Cola de última hora</h3>
+  <div class="grid grid-2 reveal" style="--i:9">
+    <div class="card">
+      <h4>🌐 Guerra Fria &amp; Pós-Guerra Fria</h4>
+      <ul style="font-size:14px;">
+        <li><b>1947–1991:</b> EUA (capitalismo) × URSS (socialismo), mundo bipolar.</li>
+        <li>OTAN (1949, capitalista) × Pacto de Varsóvia (1955, socialista).</li>
+        <li>Coreia: armistício no paralelo 38°N. Vietnã: vitória do Norte socialista (1975).</li>
+        <li>Crise dos Mísseis (1962): URSS sai de Cuba, EUA sai da Turquia.</li>
+        <li>Brasil: golpe militar de 1964, justificado pela "ameaça comunista".</li>
+        <li>Fim da URSS: 1991 (bálticas saem primeiro: Estônia, Letônia, Lituânia).</li>
+        <li>Conselho de Segurança da ONU: 15 membros, <b>5 permanentes com veto</b> (EUA, Rússia, China, Reino Unido, França).</li>
+        <li>Guerra ao Terror: 2001 (Al-Qaeda) → Doutrina Bush 2002 (Eixo do Mal) → Iraque 2003 sem aval da ONU.</li>
+        <li>BRICS: Brasil, Rússia, Índia, China, África do Sul + 6 novos membros; banco em Xangai.</li>
+      </ul>
+    </div>
+    <div class="card">
+      <h4>🏭 Globalização &amp; Desenvolvimento</h4>
+      <ul style="font-size:14px;">
+        <li><b>Fixos</b> (portos, cidades) + <b>fluxos</b> (pessoas, capitais, mercadorias, informações) = <b>redes</b>.</li>
+        <li>Capital produtivo (longo prazo, fábricas) × especulativo (curto prazo, volátil).</li>
+        <li>DIT: desenvolvidos exportam manufaturados/tecnologia; em desenvolvimento exportam commodities/básicos.</li>
+        <li>Commodities: sem marca, preço internacional instável (soja, café, petróleo, minério...).</li>
+        <li><b>IDH</b> (0 a 1): saúde + educação + renda. <b>Gini</b> (0 a 1): desigualdade de renda.</li>
+        <li>ODS: 17 metas (2015–2030). ODM: 8 metas (2000–2015).</li>
+        <li>Paraísos fiscais: Cayman, Bahamas, Panamá — baixos impostos, sigilo bancário.</li>
+        <li>Segregação socioespacial: contraste rico × pobre no espaço urbano.</li>
+      </ul>
+    </div>
+  </div>
+</section>
+
+<!-- ===================== I. GUERRA FRIA ===================== -->
+<section id="guerrafria" class="panel">
+  <div class="panel-head">
+    <span class="eyebrow">Capítulo I · 1947–1991</span>
+    <h2>Guerra Fria</h2>
+    <p>Disputa política, ideológica, militar e econômica entre Estados Unidos e União Soviética. Nunca houve confronto bélico direto entre as duas potências — por isso "fria".</p>
+  </div>
+
+  <h3 class="section-title">A nova ordem que vem antes da Guerra Fria</h3>
+  <p>Em <b>1944</b>, a <b>Conferência de Bretton Woods</b> (EUA) criou as bases do novo sistema econômico mundial, dando origem ao <b>FMI</b> e ao <b>Banco Mundial (BIRD)</b>. Em <b>1945</b>, foi criada a <b>ONU</b>, com o propósito principal de manter a paz mundial.</p>
+  <p>Entre 1945 e 1949, a <b>Alemanha</b> foi dividida em quatro zonas de ocupação (EUA, Reino Unido, França e URSS). As três zonas ocidentais formaram a <b>Alemanha Ocidental</b> (capitalista); a zona soviética formou a <b>Alemanha Oriental</b> (socialista). A cidade de <b>Berlim</b>, encravada no território oriental, foi igualmente dividida — tornando-se o maior símbolo da Guerra Fria.</p>
+
+  <h3 class="section-title">Capitalismo × Socialismo</h3>
+  <div class="versus">
+    <div class="vs-card cap">
+      <h4>Capitalismo (EUA)</h4>
+      <ul style="font-size:14px;">
+        <li>Propriedade privada e livre mercado</li>
+        <li>Predomínio de empresas privadas</li>
+        <li>Busca pelo lucro, menor controle estatal</li>
+        <li>Consumo como elemento central</li>
+      </ul>
+    </div>
+    <div class="vs-mid">×</div>
+    <div class="vs-card soc">
+      <h4>Socialismo (URSS)</h4>
+      <ul style="font-size:14px;">
+        <li>Economia planificada pelo Estado</li>
+        <li>Predomínio de empresas estatais/coletivas</li>
+        <li>Tentativa de reduzir desigualdades sociais</li>
+        <li>Menor presença do mercado privado</li>
+      </ul>
+    </div>
+  </div>
+  <p>Essas oposições aparecem na prova com vários nomes equivalentes: <b>Capitalismo × Socialismo</b>, <b>EUA × URSS</b>, <b>Ocidente × Oriente</b>, <b>Leste × Oeste</b>.</p>
+
+  <h3 class="section-title">Doutrina Truman, alianças e bipolaridade</h3>
+  <p>Em <b>1947</b>, Harry Truman lançou a <b>Doutrina Truman</b>: conter o avanço do socialismo no mundo. Dela derivaram dois planos de ajuda econômica — <b>Plano Marshall</b> (Europa Ocidental) e <b>Plano Colombo</b> (parte da Ásia) — e duas alianças militares opostas:</p>
+  <div class="tag-row">
+    <span class="tag">OTAN — 1949 — bloco capitalista, liderado pelos EUA</span>
+    <span class="tag">Pacto de Varsóvia — 1955 — bloco socialista, liderado pela URSS</span>
+  </div>
+  <p>O mundo ficou <b>bipolar</b>: dois grandes polos de poder (EUA e URSS), divisão sobretudo militar, política e ideológica. Uma classificação complementar e mais antiga divide o mundo em <b>1º Mundo</b> (capitalistas desenvolvidos), <b>2º Mundo</b> (socialistas) e <b>3º Mundo</b> (capitalistas subdesenvolvidos, como o Brasil).</p>
+
+  <h3 class="section-title">Guerras por procuração e o Terceiro Mundo</h3>
+  <p>Como EUA e URSS evitavam o choque direto, apoiavam lados opostos em conflitos regionais — as chamadas <b>guerras por procuração</b> (proxy wars).</p>
+  <div class="grid grid-2">
+    <div class="card"><h4>Guerra da Coreia (1950–53)</h4><p style="font-size:14px;">Coreia do Norte (socialista, apoiada por URSS/China) × Coreia do Sul (capitalista, apoiada pelos EUA). Terminou em <b>armistício</b>, com a fronteira próxima ao paralelo <b>38°N</b>.</p></div>
+    <div class="card"><h4>Guerra do Vietnã (1959–75)</h4><p style="font-size:14px;">Vietnã do Norte (socialista) × Vietnã do Sul (capitalista, apoiado pelos EUA). O Norte venceu e unificou o país sob regime socialista — hoje o Vietnã tem economia de mercado.</p></div>
+  </div>
+  <p>Em <b>1955</b>, a <b>Conferência de Bandung</b> (Indonésia) reuniu antigas colônias afro-asiáticas que não queriam se subordinar a nenhuma das duas potências, dando origem ao <b>Movimento dos Países Não Alinhados</b>.</p>
+
+  <h3 class="section-title">Corrida espacial, armamentista e Cuba</h3>
+  <p>Em <b>1957</b>, o lançamento soviético do primeiro satélite artificial (Sputnik) abriu a <b>corrida espacial</b> — disputa tecnológica paralela à <b>corrida armamentista</b> (disputa por mais e melhores armas, sobretudo nucleares), ambas usadas para intimidação mútua.</p>
+  <p>Em <b>1959</b>, a <b>Revolução Cubana</b> levou Fidel Castro ao poder; Cuba aproximou-se da URSS e adotou o socialismo. Os EUA reagiram com <b>embargo comercial</b> e, em <b>1961</b>, apoiaram a fracassada <b>Invasão da Baía dos Porcos</b>. Em <b>1962</b>, a <b>Crise dos Mísseis</b> levou o mundo à beira de um conflito nuclear: a URSS instalara mísseis em Cuba; o acordo final previu retirada dos mísseis soviéticos de Cuba, retirada de mísseis dos EUA na Turquia e o compromisso norte-americano de não invadir Cuba.</p>
+  <p class="callout"><b>No Brasil:</b> em <b>1964</b>, ocorreu o <b>golpe militar</b>, justificado por uma suposta "ameaça comunista" — mostrando como a Guerra Fria também moldou a política interna de diversos países, inclusive o nosso.</p>
+
+  <h3 class="section-title">Glasnost, Perestroika e o fim da URSS</h3>
+  <p>Nos anos 1980, <b>Mikhail Gorbatchev</b> assumiu a URSS, enfrentando gastos militares excessivos, burocracia e atraso tecnológico. Lançou duas reformas:</p>
+  <div class="grid grid-2">
+    <div class="card"><h4>Glasnost ("transparência")</h4><p style="font-size:14px;">Abertura política e maior diálogo com o Ocidente; menor controle sobre informações.</p></div>
+    <div class="card"><h4>Perestroika ("reestruturação")</h4><p style="font-size:14px;">Reforma econômica: abertura a investimentos estrangeiros e permissão a empresas particulares e cooperativas.</p></div>
+  </div>
+  <p>Em <b>1989</b>, a <b>queda do Muro de Berlim</b> simbolizou o enfraquecimento do socialismo no Leste Europeu e abriu caminho para a reunificação alemã sob regime capitalista. Em <b>1991</b>, a URSS se fragmentou — as repúblicas bálticas (Estônia, Letônia, Lituânia) declararam independência primeiro — extinguindo também o Pacto de Varsóvia e encerrando a Guerra Fria.</p>
+
+  <h3 class="section-title">Linha do tempo completa</h3>
+  <ol class="timeline animate" id="timelineGF"></ol>
+</section>
+
+<!-- ===================== II. PÓS-GUERRA FRIA ===================== -->
+<section id="posguerrafria" class="panel">
+  <div class="panel-head">
+    <span class="eyebrow">Capítulo II · 1991–hoje</span>
+    <h2>Pós-Guerra Fria</h2>
+    <p>Com o fim da URSS, começa a "Nova Ordem Mundial": o capitalismo se torna hegemônico e o poder mundial deixa de ser bipolar para se tornar multipolar.</p>
+  </div>
+
+  <h3 class="section-title">Mundo multipolar</h3>
+  <p><b>Multipolaridade</b> significa que o poder está espalhado entre vários centros, e não concentrado em apenas dois. A divisão deixa de ser ideológica (Leste × Oeste) e passa a ser sobretudo econômica: <b>Norte × Sul</b>.</p>
+  <div class="grid grid-2">
+    <div class="card"><h4>📈 Polos econômicos atuais</h4><div class="tag-row"><span class="tag">Estados Unidos</span><span class="tag">União Europeia</span><span class="tag">China</span></div></div>
+    <div class="card"><h4>⚔️ Polos militares atuais</h4><div class="tag-row"><span class="tag">Estados Unidos</span><span class="tag">Rússia</span><span class="tag">China</span></div></div>
+  </div>
+  <p style="font-size:14px;color:var(--ink-soft);">A multipolaridade econômica já existia desde o início dos anos 1990 (EUA, União Europeia e Japão dividiam protagonismo). A multipolaridade <i>militar</i> só ficou clara depois, já que a fragmentação da URSS reduziu temporariamente o poderio bélico russo.</p>
+
+  <h3 class="section-title">Divisão Norte × Sul</h3>
+  <div class="grid grid-2">
+    <div class="card">
+      <h4>🌍 Norte desenvolvido</h4>
+      <p style="font-size:14px;">Alto IDH, tecnologia avançada, renda elevada. Ex.: EUA, Canadá, Japão, Alemanha, França, Reino Unido, Europa Ocidental.</p>
+    </div>
+    <div class="card">
+      <h4>🌍 Sul em desenvolvimento/subdesenvolvido</h4>
+      <p style="font-size:14px;">Menor renda, desigualdade, dependência econômica. Ex.: América Latina, África Subsaariana, Sul e Sudeste Asiático.</p>
+    </div>
+  </div>
+  <p class="callout"><b>Pegadinha clássica de prova:</b> a divisão Norte × Sul não é totalmente geográfica — a Austrália está no Sul geográfico, mas pertence ao Norte desenvolvido.</p>
+
+  <h3 class="section-title">ONU e o Conselho de Segurança</h3>
+  <p>O <b>Conselho de Segurança</b> autoriza o envio das forças de paz da ONU (os "capacetes azuis"). Tem <b>15 membros</b>: 10 temporários e <b>5 permanentes</b>, que possuem <b>poder de veto</b> — o voto contrário de qualquer um deles bloqueia a decisão.</p>
+  <div class="tag-row">
+    <span class="tag">🇺🇸 EUA</span><span class="tag">🇷🇺 Rússia</span><span class="tag">🇨🇳 China</span><span class="tag">🇬🇧 Reino Unido</span><span class="tag">🇫🇷 França</span>
+  </div>
+  <p style="font-size:14px;">Brasil, Índia, Alemanha e Japão reivindicam assentos permanentes, alegando protagonismo regional e relevância política/econômica — mas enfrentam resistência de países com rivalidades regionais com eles. O veto já travou ações da ONU em casos como a guerra civil na Síria (veto russo), e a falta de representatividade é criticada em casos de inação, como o massacre na Bósnia.</p>
+
+  <h3 class="section-title">Guerra ao Terror e Doutrina Bush</h3>
+  <p>Em setembro de <b>2001</b>, os EUA sofreram atentados da <b>Al-Qaeda</b> (Osama Bin Laden) e invadiram o <b>Afeganistão</b>. Em <b>2002</b>, George W. Bush lançou a <b>Doutrina Bush</b>: ataques preventivos contra países que pudessem abrigar grupos terroristas inimigos dos EUA. Bush nomeou o <b>Eixo do Mal</b>:</p>
+  <div class="tag-row"><span class="tag">Irã</span><span class="tag">Iraque</span><span class="tag">Coreia do Norte</span></div>
+  <p>Em <b>2003</b>, os EUA invadiram o <b>Iraque</b> alegando armas químicas — sem autorização do Conselho de Segurança da ONU. Esse período intensificou a <b>islamofobia</b> (preconceito contra muçulmanos) no cenário mundial.</p>
+
+  <h3 class="section-title">G20 e BRICS</h3>
+  <div class="grid grid-2">
+    <div class="card">
+      <h4>G20</h4>
+      <p style="font-size:14px;">Fórum que reúne as principais economias ricas e emergentes do mundo, além da União Europeia, para discutir problemas econômico-financeiros globais. Ganhou força após a crise de 2008. É exemplo de <b>multipolaridade</b>.</p>
+    </div>
+    <div class="card">
+      <h4>BRICS</h4>
+      <p style="font-size:14px;">Grupo de emergentes — originalmente <b>Brasil, Rússia, Índia, China e África do Sul</b>. Admitiu novos membros plenos: Arábia Saudita, Egito, Emirados Árabes Unidos, Etiópia, Indonésia e Irã. Mantém um banco de desenvolvimento com sede em <b>Xangai</b>, que financia infraestrutura em países emergentes e pobres.</p>
+    </div>
+  </div>
+
+  <h3 class="section-title">Linha do tempo do Pós-Guerra Fria</h3>
+  <ol class="timeline animate" id="timelinePGF"></ol>
+</section>
+
+<!-- ===================== III. GLOBALIZAÇÃO ===================== -->
+<section id="globalizacao" class="panel">
+  <div class="panel-head">
+    <span class="eyebrow">Capítulo III</span>
+    <h2>Globalização</h2>
+    <p>Processo de integração mundial pela circulação de mercadorias, pessoas, capitais e informações — diretamente ligado ao avanço do capitalismo.</p>
+  </div>
+
+  <h3 class="section-title">Quando a globalização começou?</h3>
+  <p>Alguns autores apontam o início nas <b>Grandes Navegações</b> (fim do séc. XV / início do XVI), quando a colonização da América impôs uma organização econômica voltada aos interesses do colonizador, com consequências devastadoras para os povos nativos (queda populacional, imposição de língua, religião e costumes). O fenômeno ganhou novo impulso após a <b>Segunda Guerra Mundial</b>, com a expansão das multinacionais, e um impulso ainda maior nos anos <b>1980–90</b>, com governos neoliberais e, depois, com a queda do bloco socialista em 1991.</p>
+
+  <h3 class="section-title">Multinacionais (ou transnacionais)</h3>
+  <p>Empresas com matriz em um país (geralmente desenvolvido) e filiais em vários outros. Sua presença gera certa <b>padronização cultural e de consumo</b> pelo mundo.</p>
+  <div class="tag-row">
+    <span class="tag">Coca-Cola</span><span class="tag">Apple</span><span class="tag">Google</span><span class="tag">Amazon</span><span class="tag">Toyota</span><span class="tag">Volkswagen</span><span class="tag">Samsung</span><span class="tag">Nike</span><span class="tag">McDonald's</span><span class="tag">Netflix</span><span class="tag">Petrobras</span><span class="tag">Vale</span><span class="tag">Shell</span>
+  </div>
+
+  <h3 class="section-title">Fixos, fluxos e redes</h3>
+  <div class="grid grid-3">
+    <div class="card"><h4>📍 Fixos</h4><p style="font-size:14px;">Estruturas "presas" no território: portos, aeroportos, cidades, ferrovias, hidrelétricas, fazendas.</p></div>
+    <div class="card"><h4>🔄 Fluxos</h4><p style="font-size:14px;">O que circula entre os fixos: pessoas, mercadorias, capitais, informações.</p></div>
+    <div class="card"><h4>🕸️ Redes</h4><p style="font-size:14px;">A conexão entre fixos e fluxos. O mundo globalizado funciona como uma grande rede.</p></div>
+  </div>
+  <p><b>Cidades globais</b> são os grandes nós dessa rede: concentram sedes de empresas, bancos, tecnologia e decisões econômicas. Não precisam ser a capital nem a cidade mais populosa do país — Frankfurt, por exemplo, sedia o Banco Central Europeu sem ser capital nem a maior cidade alemã. Outros exemplos: Nova York, Londres, Tóquio, São Paulo, Xangai, Dubai.</p>
+
+  <h3 class="section-title">Os quatro fluxos da globalização</h3>
+  <div class="grid grid-2">
+    <div class="card">
+      <h4>💰 Fluxos de capitais</h4>
+      <p style="font-size:14px;"><b>Produtivos:</b> longo prazo — abertura de fábricas/filiais, compra de empresas. Geram empregos, mas também dependência.<br><b>Especulativos:</b> curto prazo — compra de ações e títulos públicos. São <b>voláteis</b> e podem gerar instabilidade.</p>
+    </div>
+    <div class="card">
+      <h4>📡 Fluxos de informações</h4>
+      <p style="font-size:14px;">Dados que circulam via internet, satélites, cabos de fibra óptica e data centers. Caso <b>Edward Snowden</b> (2013): expôs espionagem da NSA (EUA). No Brasil, a <b>LGPD</b> protege dados pessoais.</p>
+    </div>
+    <div class="card">
+      <h4>📦 Fluxos de mercadorias</h4>
+      <p style="font-size:14px;">Produtos circulando entre países, estimulados por propaganda, multinacionais e comércio internacional.</p>
+    </div>
+    <div class="card">
+      <h4>🧳 Fluxos de pessoas</h4>
+      <p style="font-size:14px;"><b>Turismo:</b> incentivado, movimenta a economia.<br><b>Migrações:</b> sofrem restrições — governos temem pressão sobre empregos e serviços públicos.</p>
+    </div>
+  </div>
+
+  <h3 class="section-title">Divisão Internacional do Trabalho (DIT)</h3>
+  <table>
+    <tr><th>Países desenvolvidos exportam</th><th>Países em desenvolvimento exportam</th></tr>
+    <tr><td>Produtos manufaturados, tecnologia, capitais (empréstimos/investimentos)</td><td>Produtos básicos, semimanufaturados, commodities, juros/lucros/royalties</td></tr>
+  </table>
+  <p style="font-size:14px;color:var(--ink-soft);">Exceções importantes: Austrália, Canadá e EUA (desenvolvidos) também exportam produtos básicos; a China (emergente) é grande <i>importadora</i> de commodities, dado o tamanho de seu mercado consumidor.</p>
+
+  <h3 class="section-title">Produtos e commodities</h3>
+  <div class="grid grid-3">
+    <div class="card"><h4>Básicos</h4><p style="font-size:13.5px;">Pouco/nada processados: soja em grão, café em grão, minério de ferro.</p></div>
+    <div class="card"><h4>Semimanufaturados</h4><p style="font-size:13.5px;">Algum processamento: açúcar bruto, celulose, alumínio bruto.</p></div>
+    <div class="card"><h4>Manufaturados</h4><p style="font-size:13.5px;">Maior valor agregado: automóveis, eletrônicos, autopeças.</p></div>
+  </div>
+  <p><b>Commodities</b> são produtos básicos/pouco processados, sem marca, cotados no mercado internacional com preços instáveis (soja, café, petróleo, minério, cacau). Países dependentes de commodities ficam vulneráveis a essas oscilações — e a extração intensiva gera <b>problemas socioambientais</b>: rompimento de barragens em <b>Mariana</b> e <b>Brumadinho</b> (MG), contaminação em <b>Barcarena</b> (PA) e afundamento do solo em <b>Maceió</b> (AL) pela exploração de sal-gema.</p>
+
+  <h3 class="section-title">Contradições da globalização</h3>
+  <p>A globalização beneficia sobretudo grandes corporações, investidores e países desenvolvidos — mas pode prejudicar trabalhadores, países dependentes, culturas locais e o meio ambiente.</p>
+  <div class="tag-row">
+    <span class="tag">desigualdade</span><span class="tag">exploração do trabalho</span><span class="tag">padronização cultural</span><span class="tag">degradação ambiental</span><span class="tag">fake news</span><span class="tag">concentração de riqueza</span>
+  </div>
+  <p style="font-size:14px;">Movimentos críticos: <b>Ocupe Wall Street</b> (concentração de riqueza) e <b>Slow Food</b> (valorização da culinária tradicional contra a padronização do fast-food). A UE chegou a exigir que Google e Meta combatessem a desinformação em suas plataformas.</p>
+</section>
+
+<!-- ===================== IV. DESENVOLVIMENTO ===================== -->
+<section id="desenvolvimento" class="panel">
+  <div class="panel-head">
+    <span class="eyebrow">Capítulo IV</span>
+    <h2>Desenvolvimento e Indicadores</h2>
+    <p>Desenvolvimento não é apenas crescer economicamente — envolve saúde, educação, renda e redução da desigualdade.</p>
+  </div>
+
+  <h3 class="section-title">IDH — explore a escala</h3>
+  <p>Criado pela <b>ONU em 1990</b>, mede a qualidade de vida combinando três pilares: <b>saúde</b> (expectativa de vida), <b>educação</b> (anos de estudo) e <b>renda</b> (PIB per capita). Vai de <b>0</b> (pior) a <b>1</b> (melhor).</p>
+  <div class="slider-box">
+    <div class="slider-readout"><span>IDH</span><span class="val mono" id="idhVal">0.76</span></div>
+    <input type="range" id="idhSlider" min="0" max="1" step="0.01" value="0.76" oninput="updateIDH(this.value)">
+    <p class="slider-desc" id="idhDesc">Faixa alta — qualidade de vida boa, mas a média pode esconder desigualdades internas (por isso usamos o Gini ao lado).</p>
+    <div class="preset-row">
+      <button onclick="setIDH(0.96)">🇳🇴 Noruega ≈0,96</button>
+      <button onclick="setIDH(0.76)">🇧🇷 Brasil ≈0,76</button>
+      <button onclick="setIDH(0.39)">Países c/ IDH muito baixo ≈0,39</button>
+    </div>
+  </div>
+
+  <h3 class="section-title">Índice de Gini — explore a escala</h3>
+  <p>Mede a <b>desigualdade de renda</b>, também de 0 a 1. <b>0 = igualdade total</b> (todos ganham igual). <b>1 = desigualdade máxima</b> (uma pessoa concentra toda a renda).</p>
+  <div class="slider-box">
+    <div class="slider-readout"><span>Gini</span><span class="val mono" id="giniVal">0.52</span></div>
+    <input type="range" id="giniSlider" min="0" max="1" step="0.01" value="0.52" oninput="updateGini(this.value)">
+    <p class="slider-desc" id="giniDesc">Desigualdade alta — típica de países com IDH médio/alto mas renda concentrada.</p>
+    <div class="preset-row">
+      <button onclick="setGini(0.27)">🇸🇮 Baixa desigualdade ≈0,27</button>
+      <button onclick="setGini(0.52)">🇧🇷 Brasil ≈0,52</button>
+      <button onclick="setGini(0.63)">Alta desigualdade ≈0,63</button>
+    </div>
+  </div>
+  <p class="callout key">Um país pode ter <b>IDH razoável e Gini alto</b> — a média parece boa, mas a riqueza está concentrada. É exatamente essa combinação que mais aparece em questões de prova.</p>
+
+  <h3 class="section-title">O que trava o desenvolvimento</h3>
+  <div class="grid grid-2">
+    <div class="card"><h4>💸 Corrupção</h4><p style="font-size:14px;">Dinheiro público desviado, muitas vezes para paraísos fiscais, deixando de ir para saúde, educação e infraestrutura.</p></div>
+    <div class="card"><h4>⚔️ Guerras civis</h4><p style="font-size:14px;">Recursos direcionados a armas e conflito em vez de escolas, hospitais e políticas sociais.</p></div>
+    <div class="card"><h4>🌐 DIT</h4><p style="font-size:14px;">Mantém países pobres dependentes de matérias-primas baratas, enquanto os ricos concentram tecnologia e lucro.</p></div>
+    <div class="card"><h4>📉 Desigualdade social</h4><p style="font-size:14px;">Renda concentrada em poucos prejudica educação, saúde e acesso ao trabalho da maioria.</p></div>
+  </div>
+  <p style="font-size:14px;color:var(--ink-soft);">Regiões mais afetadas: América Latina, África Subsaariana, Sul e Sudeste da Ásia.</p>
+
+  <h3 class="section-title">Paraísos fiscais</h3>
+  <p>Territórios com impostos muito baixos, sigilo bancário e pouca fiscalização. Podem atrair capital legítimo, mas também ocultar corrupção e lavagem de dinheiro. Exemplos: Ilhas Cayman, Bahamas, Panamá.</p>
+  <p class="callout"><b>Frase certa de prova:</b> paraísos fiscais são "enclaves financeiros usados para operações privilegiadas de movimentação de capital financeiro".</p>
+
+  <h3 class="section-title">ODM → ODS</h3>
+  <div class="grid grid-2">
+    <div class="card"><h4>ODM (2000–2015)</h4><p style="font-size:14px;"><b>8 metas</b> da ONU para reduzir pobreza, fome, doenças e desigualdades.</p></div>
+    <div class="card"><h4>ODS (2015–2030)</h4><p style="font-size:14px;"><b>17 objetivos</b> que substituíram os ODM — pobreza, fome, saúde, educação, igualdade, água, energia limpa, clima, paz, entre outros.</p></div>
+  </div>
+  <p class="callout key">Decore esta frase — ela cai muito: <b>"Desenvolvimento sustentável é atender às necessidades do presente sem comprometer a capacidade das gerações futuras de atender às suas próprias necessidades."</b> Equilibra três dimensões: <b>econômica, social e ambiental</b>.</p>
+
+  <h3 class="section-title">Segregação socioespacial</h3>
+  <p>É a separação entre grupos sociais no espaço urbano — o contraste entre uma favela e prédios de luxo na mesma cidade, por exemplo. Mostra desigualdade social, concentração de renda e acesso desigual a serviços públicos. A globalização fortalece partes das cidades globais (tecnologia, bancos) enquanto outras áreas sofrem com moradia precária e falta de saneamento — aumentando esse contraste.</p>
+</section>
+
+<!-- ===================== GLOSSÁRIO ===================== -->
+<section id="glossario" class="panel">
+  <div class="panel-head">
+    <span class="eyebrow">Consulta rápida</span>
+    <h2>Glossário</h2>
+    <p>Termos-chave de toda a matéria. Clique em um cartão para virar e ver a definição. Use a busca para filtrar.</p>
+  </div>
+  <div class="flash-toolbar">
+    <input type="text" id="glossSearch" placeholder="Buscar termo (ex: Gini, OTAN, DIT...)" oninput="filterGlossary(this.value)">
+    <span class="flash-count" id="glossCount"></span>
+  </div>
+  <div class="flip-grid" id="glossGrid"></div>
+</section>
+
+<!-- ===================== REVISÃO & QUIZ ===================== -->
+<section id="revisao" class="panel">
+  <div class="panel-head">
+    <span class="eyebrow">Última checagem</span>
+    <h2>Revisão &amp; Quiz</h2>
+    <p>Três formas de se testar antes da prova: cartões de recordação rápida, perguntas dissertativas resolvidas e um quiz de múltipla escolha.</p>
+  </div>
+
+  <h3 class="section-title">Recordação rápida (pontos da folha de exercícios)</h3>
+  <div class="flip-grid" id="gabGrid" style="grid-template-columns:repeat(2,1fr);"></div>
+
+  <h3 class="section-title">Perguntas dissertativas resolvidas</h3>
+  <div id="accGrid"></div>
+
+  <h3 class="section-title">Quiz de treino</h3>
+  <div class="quiz-score">
+    <span>Pontuação: <span id="quizScore">0</span> / <span id="quizTotal">0</span></span>
+    <button onclick="renderQuiz()">↺ Reiniciar quiz</button>
+  </div>
+  <div id="quizGrid"></div>
+</section>
+
+<!-- ===================== CRÉDITOS ===================== -->
+<section id="creditos" class="panel">
+  <div class="panel-head">
+    <span class="eyebrow">Colofão</span>
+    <h2>Créditos</h2>
+  </div>
+  <div class="credits-card">
+    <span class="stamp-big">Uso pessoal · fins educacionais</span>
+    <h3>Marco Polo</h3>
+    <a class="insta" href="https://instagram.com/marco_polo_ofc" target="_blank" rel="noopener">📷 @marco_polo_ofc</a>
+    <p style="margin-top:14px;color:var(--ink-soft);font-size:14.5px;">Este site foi desenvolvido de forma independente por mim, Marco Polo, como material de estudo pessoal para a prova de Geografia — produzido exclusivamente para fins educacionais.</p>
+    <div class="credits-divider"></div>
+    <p class="prof">Conteúdo-base, anotações de aula e material didático: <b>Prof. Ricardo Yoshiyuki Nukui</b> (Geografia).</p>
+    <p class="legal">Este material reorganiza e complementa anotações de aula e apostilas fornecidas pelo professor para fins de estudo individual. Não substitui o material oficial da disciplina nem tem qualquer finalidade comercial.</p>
+  </div>
+</section>
+
+</main>
+
+<script>
+/* ============================================================
+   THEME TOGGLE
+   ============================================================ */
+const root = document.documentElement;
+function applyTheme(theme){
+  root.setAttribute('data-theme', theme);
+  document.getElementById('themeToggle').querySelector('.knob').textContent = theme === 'dark' ? '🌙' : '☀️';
+}
+(function initTheme(){
+  const prefersDark = window.matchMedia && window.matchMedia('(prefers-color-scheme: dark)').matches;
+  applyTheme(prefersDark ? 'dark' : 'light');
+})();
+document.getElementById('themeToggle').addEventListener('click', function(){
+  const current = root.getAttribute('data-theme');
+  applyTheme(current === 'dark' ? 'light' : 'dark');
+});
+
+/* ============================================================
+   TABS
+   ============================================================ */
+const visitedTabs = new Set(['resumo']);
+function switchTab(id){
+  document.querySelectorAll('.tab').forEach(t => t.classList.toggle('active', t.dataset.target === id));
+  document.querySelectorAll('.panel').forEach(p => p.classList.toggle('active', p.id === id));
+  const panel = document.getElementById(id);
+  if(!visitedTabs.has(id)){
+    panel.classList.add('animate');
+    visitedTabs.add(id);
+  }
+  window.scrollTo({top: document.getElementById('tabs').offsetTop - 10, behavior:'smooth'});
+}
+document.querySelectorAll('.tab').forEach(btn => btn.addEventListener('click', () => switchTab(btn.dataset.target)));
+document.getElementById('resumo').classList.add('animate');
+
+/* ============================================================
+   HERO WORLD GRAPHIC
+   ============================================================ */
+function setWorldState(state){
+  document.getElementById('worldGraphic').setAttribute('data-state', state);
+  document.getElementById('btnCold').classList.toggle('active', state === 'cold');
+  document.getElementById('btnMulti').classList.toggle('active', state === 'multi');
+  document.getElementById('graphicCaption').innerHTML = state === 'cold'
+    ? 'Mundo <strong>bipolar</strong>: dois polos de poder (EUA × URSS) concentram a disputa militar, política e ideológica do planeta.'
+    : 'Mundo <strong>multipolar</strong>: o poder se espalha entre vários polos econômicos e militares (EUA, UE, China, Rússia) — a divisão passa a ser Norte × Sul.';
+}
+
+/* ============================================================
+   DATA — TIMELINE GUERRA FRIA
+   ============================================================ */
+const timelineGF = [
+  {y:'1944', t:'Bretton Woods', d:'Bases do novo sistema econômico mundial: criação do FMI e do Banco Mundial (BIRD).'},
+  {y:'1945', t:'Criação da ONU', d:'Organização criada para manter a paz mundial após a Segunda Guerra.'},
+  {y:'1945–49', t:'Divisão da Alemanha e Berlim', d:'Alemanha Ocidental (capitalista) × Alemanha Oriental (socialista); Berlim igualmente dividida.'},
+  {y:'1947', t:'Doutrina Truman', d:'EUA assumem a missão de conter o avanço do socialismo no mundo. Surgem o Plano Marshall e o Plano Colombo.'},
+  {y:'1949', t:'Criação da OTAN', d:'Aliança militar dos países capitalistas, liderada pelos EUA.'},
+  {y:'1950–53', t:'Guerra da Coreia', d:'Primeira guerra por procuração. Armistício fixa a fronteira no paralelo 38°N.'},
+  {y:'1955', t:'Pacto de Varsóvia e Conferência de Bandung', d:'Aliança militar socialista liderada pela URSS; nascimento do Movimento dos Países Não Alinhados.'},
+  {y:'1957', t:'Lançamento do Sputnik', d:'URSS inicia a corrida espacial com o primeiro satélite artificial.'},
+  {y:'1959', t:'Revolução Cubana', d:'Fidel Castro assume o poder em Cuba; o país se aproxima da URSS.'},
+  {y:'1959–75', t:'Guerra do Vietnã', d:'Vietnã do Norte (socialista) derrota o Vietnã do Sul (capitalista) e unifica o país.'},
+  {y:'1961', t:'Invasão da Baía dos Porcos', d:'Tentativa fracassada, apoiada pelos EUA, de derrubar Fidel Castro.'},
+  {y:'1962', t:'Crise dos Mísseis', d:'URSS instala mísseis em Cuba; acordo final retira mísseis de Cuba e da Turquia.'},
+  {y:'1964', t:'Golpe militar no Brasil', d:'Justificado pela suposta "ameaça comunista" no contexto da Guerra Fria.'},
+  {y:'anos 1980', t:'Glasnost e Perestroika', d:'Gorbatchev promove abertura política e reforma econômica na URSS.'},
+  {y:'1989', t:'Queda do Muro de Berlim', d:'Símbolo do enfraquecimento do socialismo no Leste Europeu.'},
+  {y:'1991', t:'Fim da URSS', d:'Fragmentação territorial encerra a Guerra Fria e o Pacto de Varsóvia.'}
+];
+
+const timelinePGF = [
+  {y:'1991', t:'Início da Nova Ordem Mundial', d:'Fim da bipolaridade; capitalismo torna-se hegemônico; mundo passa a ser multipolar.'},
+  {y:'2001', t:'Atentados de 11 de setembro', d:'Ataques da Al-Qaeda aos EUA; invasão do Afeganistão na busca por Bin Laden.'},
+  {y:'2002', t:'Doutrina Bush', d:'Defesa de ataques preventivos; Irã, Iraque e Coreia do Norte nomeados "Eixo do Mal".'},
+  {y:'2003', t:'Invasão do Iraque', d:'EUA invadem sem autorização do Conselho de Segurança da ONU, alegando armas químicas.'},
+  {y:'2008', t:'Crise financeira global', d:'Crise imobiliária dos EUA tem repercussão mundial; G20 ganha importância.'},
+  {y:'2010s', t:'Consolidação do BRICS', d:'Grupo de emergentes cria banco de desenvolvimento com sede em Xangai.'},
+  {y:'recente', t:'Expansão do BRICS', d:'Arábia Saudita, Egito, Emirados Árabes Unidos, Etiópia, Indonésia e Irã ingressam como membros plenos.'}
+];
+
+function renderTimeline(containerId, data){
+  const el = document.getElementById(containerId);
+  el.innerHTML = data.map((e,i) => `
+    <li class="t-item reveal" style="--i:${i}">
+      <span class="t-year">${e.y}</span>
+      <div class="t-card"><h4>${e.t}</h4><p>${e.d}</p></div>
+    </li>`).join('');
+}
+renderTimeline('timelineGF', timelineGF);
+renderTimeline('timelinePGF', timelinePGF);
+
+/* ============================================================
+   DATA — GLOSSÁRIO
+   ============================================================ */
+const glossary = [
+  {term:'Bretton Woods', tag:'1944', def:'Conferência que criou as bases do novo sistema econômico mundial, originando o FMI e o Banco Mundial (BIRD).'},
+  {term:'FMI', tag:'Economia', def:'Fundo Monetário Internacional — apoia a estabilidade financeira entre países.'},
+  {term:'Banco Mundial / BIRD', tag:'Economia', def:'Instituição criada em 1944 para financiar reconstrução e desenvolvimento.'},
+  {term:'ONU', tag:'1945', def:'Organização das Nações Unidas, criada para manter a paz mundial e promover cooperação.'},
+  {term:'Doutrina Truman', tag:'1947', def:'Política dos EUA para conter o avanço do socialismo no mundo.'},
+  {term:'Plano Marshall', tag:'Guerra Fria', def:'Ajuda econômica dos EUA à Europa Ocidental no pós-guerra.'},
+  {term:'Plano Colombo', tag:'Guerra Fria', def:'Ajuda econômica dos EUA a países da Ásia.'},
+  {term:'OTAN', tag:'1949', def:'Aliança militar dos países capitalistas, liderada pelos EUA.'},
+  {term:'Pacto de Varsóvia', tag:'1955', def:'Aliança militar dos países socialistas, liderada pela URSS (extinta em 1991).'},
+  {term:'Bipolaridade', tag:'Guerra Fria', def:'Organização do poder mundial em dois polos opostos: EUA e URSS.'},
+  {term:'Guerra por procuração', tag:'Conceito', def:'Conflito regional em que duas potências apoiam lados opostos sem se enfrentar diretamente (ex.: Coreia, Vietnã).'},
+  {term:'Conferência de Bandung', tag:'1955', def:'Encontro de países do Terceiro Mundo que originou o Movimento dos Países Não Alinhados.'},
+  {term:'Países Não Alinhados', tag:'Conceito', def:'Países que não se vinculavam automaticamente a nenhum bloco da Guerra Fria.'},
+  {term:'Corrida espacial', tag:'1957', def:'Disputa tecnológica EUA × URSS no espaço, iniciada com o Sputnik.'},
+  {term:'Corrida armamentista', tag:'Guerra Fria', def:'Disputa pela produção de mais e melhores armas, sobretudo nucleares.'},
+  {term:'Glasnost', tag:'Anos 1980', def:'Política de Gorbatchev de maior transparência e abertura ao Ocidente.'},
+  {term:'Perestroika', tag:'Anos 1980', def:'Reforma econômica de Gorbatchev: abertura a investimentos estrangeiros e empresas privadas.'},
+  {term:'Nova Ordem Mundial', tag:'1991+', def:'Organização geopolítica do Pós-Guerra Fria.'},
+  {term:'Multipolaridade', tag:'Conceito', def:'Existência de vários centros de poder econômico e militar, em vez de só dois.'},
+  {term:'Conselho de Segurança', tag:'ONU', def:'Órgão de 15 membros (5 permanentes com veto) que autoriza ações de paz da ONU.'},
+  {term:'Poder de veto', tag:'ONU', def:'Capacidade dos 5 membros permanentes do Conselho de Segurança de bloquear qualquer decisão.'},
+  {term:'Doutrina Bush', tag:'2002', def:'Defendia ataques preventivos contra países que abrigassem grupos terroristas inimigos dos EUA.'},
+  {term:'Eixo do Mal', tag:'2002', def:'Termo de George W. Bush para Irã, Iraque e Coreia do Norte.'},
+  {term:'Islamofobia', tag:'Conceito', def:'Preconceito contra muçulmanos, intensificado após a Guerra ao Terror.'},
+  {term:'G20', tag:'Fórum', def:'Reúne as principais economias ricas e emergentes do mundo, além da UE.'},
+  {term:'BRICS', tag:'Fórum', def:'Grupo de emergentes — originalmente Brasil, Rússia, Índia, China e África do Sul.'},
+  {term:'Globalização', tag:'Conceito', def:'Integração mundial pela circulação de mercadorias, capitais, pessoas e informações.'},
+  {term:'Multinacional', tag:'Conceito', def:'Empresa com matriz em um país e filiais em vários outros.'},
+  {term:'Fixos', tag:'Globalização', def:'Estruturas localizadas no território: portos, aeroportos, cidades.'},
+  {term:'Fluxos', tag:'Globalização', def:'Movimentos que circulam entre os fixos: pessoas, mercadorias, capitais, informações.'},
+  {term:'Cidade global', tag:'Globalização', def:'Cidade com grande influência nas redes mundiais — não precisa ser capital nem a mais populosa.'},
+  {term:'DIT', tag:'Conceito', def:'Divisão Internacional do Trabalho: como os países se especializam na produção e exportação.'},
+  {term:'Commodity', tag:'Economia', def:'Produto básico ou pouco processado, vendido em grande escala, sem marca, com preço internacional instável.'},
+  {term:'Capital produtivo', tag:'Economia', def:'Investimento de longo prazo: fábricas, filiais.'},
+  {term:'Capital especulativo', tag:'Economia', def:'Investimento volátil de curto prazo: ações, títulos públicos.'},
+  {term:'IDH', tag:'Indicador', def:'Mede saúde, educação e renda de um país, de 0 a 1.'},
+  {term:'Índice de Gini', tag:'Indicador', def:'Mede a desigualdade de renda, de 0 (igualdade total) a 1 (desigualdade máxima).'},
+  {term:'ODS', tag:'ONU', def:'17 Objetivos de Desenvolvimento Sustentável (2015–2030).'},
+  {term:'Paraíso fiscal', tag:'Economia', def:'Território com baixos impostos e sigilo bancário, usado para movimentação privilegiada de capital.'},
+  {term:'Segregação socioespacial', tag:'Conceito', def:'Separação espacial entre grupos sociais (ricos e pobres) dentro das cidades.'}
+];
+
+function renderFlip(containerId, items, frontKey, tagKey){
+  const el = document.getElementById(containerId);
+  el.innerHTML = items.map((it,i) => `
+    <div class="flip-card reveal" style="--i:${i}" onclick="this.classList.toggle('flipped')">
+      <div class="flip-inner">
+        <div class="flip-face flip-front">
+          ${tagKey && it[tagKey] ? `<span class="flip-tag">${it[tagKey]}</span>` : ''}
+          <div class="flip-term">${it[frontKey]}</div>
+          <div class="flip-hint">toque para ver</div>
+        </div>
+        <div class="flip-face flip-back">${it.def || it.back}</div>
+      </div>
+    </div>`).join('');
+}
+renderFlip('glossGrid', glossary, 'term', 'tag');
+document.getElementById('glossCount').textContent = glossary.length + ' termos';
+
+function filterGlossary(query){
+  const q = query.trim().toLowerCase();
+  const filtered = glossary.filter(g => g.term.toLowerCase().includes(q) || g.def.toLowerCase().includes(q));
+  renderFlip('glossGrid', filtered, 'term', 'tag');
+  document.getElementById('glossCount').textContent = filtered.length + ' de ' + glossary.length + ' termos';
+}
+
+/* ============================================================
+   DATA — RECORDAÇÃO RÁPIDA (gabarito da folha de exercícios)
+   ============================================================ */
+const gabarito = [
+  {front:'Por que foi criado o banco de desenvolvimento dos BRICS?', back:'Para financiar projetos de infraestrutura e desenvolvimento em países pobres e emergentes.'},
+  {front:'Por que Brasil, Alemanha, Japão e Índia querem mais espaço no Conselho de Segurança?', back:'Porque têm protagonismo regional e relevância política/econômica.'},
+  {front:'A que se relaciona a força dos EUA no Pós-Guerra Fria?', back:'Ao poder militar e à presença de bases espalhadas pelo mundo.'},
+  {front:'O que representam mapas que ligam países por fóruns econômicos multilaterais?', back:'Participação em fóruns como o G20.'},
+  {front:'Por que é importante reavaliar a globalização considerando o Oriente?', back:'Pela ascensão econômica e política da China e de outros países asiáticos.'},
+  {front:'Com o que a islamofobia contemporânea está relacionada?', back:'Com a Guerra ao Terror e a Doutrina Bush, após os atentados de 2001.'},
+  {front:'O que o G20 representa na Nova Ordem Mundial?', back:'A multipolaridade — reúne países industrializados e emergentes.'},
+  {front:'Qual a definição de desenvolvimento sustentável?', back:'Atender às necessidades do presente sem comprometer a capacidade das gerações futuras.'},
+  {front:'Como podem ser definidos os paraísos fiscais?', back:'Enclaves financeiros usados para operações privilegiadas de movimentação de capital.'},
+  {front:'Quais três dimensões o IDH considera?', back:'Renda per capita, expectativa de vida (saúde) e educação.'},
+  {front:'O que indica uma imagem urbana com contraste entre área rica e área pobre?', back:'Segregação socioespacial.'}
+];
+renderFlip('gabGrid', gabarito, 'front');
+
+/* ============================================================
+   DATA — PERGUNTAS DISSERTATIVAS (accordion)
+   ============================================================ */
+const dissertativas = [
+  {q:'O que foi a Guerra Fria?', a:'Foi a disputa política, econômica, ideológica e militar entre Estados Unidos e União Soviética, de 1947 a 1991. Os EUA defendiam o capitalismo e a URSS o socialismo. Não houve guerra direta entre eles, mas ocorreram disputas indiretas, como a corrida armamentista, a corrida espacial e as guerras por procuração.'},
+  {q:'O que caracteriza o Pós-Guerra Fria?', a:'É caracterizado pela Nova Ordem Mundial, pelo fim da bipolaridade, pela hegemonia do capitalismo, pela multipolaridade e pela divisão Norte × Sul. O poder mundial passa a ser disputado por vários polos, como EUA, União Europeia, China e Rússia.'},
+  {q:'Qual a diferença entre mundo bipolar e mundo multipolar?', a:'O mundo bipolar tinha dois polos de poder: EUA e URSS. O mundo multipolar tem vários polos de poder econômico, político e militar, como EUA, China, União Europeia e Rússia.'},
+  {q:'O que é globalização?', a:'É o processo de integração mundial por meio da circulação de mercadorias, pessoas, capitais e informações, intensificado pelo avanço do capitalismo, das multinacionais, dos transportes, das comunicações e da internet.'},
+  {q:'O que são fixos e fluxos?', a:'Fixos são estruturas localizadas no território, como portos, aeroportos, cidades e ferrovias. Fluxos são os movimentos que circulam entre esses fixos: pessoas, mercadorias, capitais e informações.'},
+  {q:'O que são cidades globais?', a:'São cidades de grande importância na economia mundial, que concentram sedes de empresas, bancos, serviços modernos, tecnologia e decisões econômicas — sem precisar ser a capital ou a cidade mais populosa do país. Exemplos: Nova York, Londres, Tóquio, São Paulo.'},
+  {q:'O que é DIT?', a:'É a Divisão Internacional do Trabalho: mostra como os países se especializam na produção e exportação de diferentes bens. Em geral, países desenvolvidos exportam tecnologia e manufaturados, enquanto países em desenvolvimento exportam produtos básicos e commodities.'},
+  {q:'O que é IDH?', a:'É o Índice de Desenvolvimento Humano. Mede a qualidade de vida de um país com base em saúde, educação e renda, numa escala de 0 a 1 — quanto mais perto de 1, melhor.'},
+  {q:'O que é o Índice de Gini?', a:'Mede a desigualdade de renda, de 0 a 1. Quanto mais perto de 0, menor a desigualdade; quanto mais perto de 1, maior a desigualdade.'},
+  {q:'O que é desenvolvimento sustentável?', a:'É aquele que atende às necessidades do presente sem prejudicar as gerações futuras, buscando equilibrar economia, sociedade e meio ambiente.'}
+];
+function renderAccordion(containerId, data){
+  const el = document.getElementById(containerId);
+  el.innerHTML = data.map(d => `
+    <details class="acc">
+      <summary>${d.q}<span class="chev">›</span></summary>
+      <div class="acc-body">${d.a}</div>
+    </details>`).join('');
+}
+renderAccordion('accGrid', dissertativas);
+
+/* ============================================================
+   DATA — QUIZ
+   ============================================================ */
+const quizData = [
+  {q:'A Guerra Fria (1947–1991) foi marcada pela disputa entre quais dois sistemas?', opts:['Capitalismo × Socialismo','Liberalismo × Fascismo','Mercantilismo × Capitalismo','Socialismo × Comunismo religioso'], correct:0, ex:'EUA defendiam o capitalismo; a URSS, o socialismo.'},
+  {q:'O que caracteriza uma "guerra por procuração" (proxy war)?', opts:['Confronto direto entre EUA e URSS em campo de batalha','Conflito regional em que as potências apoiam lados opostos, sem se enfrentar diretamente','Guerra comercial entre multinacionais','Disputa apenas dentro da ONU'], correct:1, ex:'Coreia e Vietnã são os exemplos clássicos.'},
+  {q:'O que a Doutrina Truman (1947) estabelecia?', opts:['Apoio ao avanço do socialismo','A necessidade de conter o avanço do socialismo no mundo','A criação da ONU','O fim da Guerra Fria'], correct:1, ex:'Dela derivaram o Plano Marshall e o Plano Colombo.'},
+  {q:'Qual evento de 1989 simbolizou o enfraquecimento do bloco socialista no Leste Europeu?', opts:['Crise dos Mísseis','Revolução Cubana','Queda do Muro de Berlim','Conferência de Bandung'], correct:2, ex:'Abriu caminho para a reunificação alemã capitalista.'},
+  {q:'No Pós-Guerra Fria, qual passou a ser a principal divisão do mundo?', opts:['Norte × Sul','Capitalismo × Comunismo','Oriente × Ocidente religioso','Hemisfério Norte × Hemisfério Sul geográfico exato'], correct:0, ex:'Atenção: não é totalmente geográfica — a Austrália é "Norte desenvolvido".'},
+  {q:'Quantos membros permanentes tem o Conselho de Segurança da ONU e o que eles possuem?', opts:['10 membros, voto duplo','5 membros, poder de veto','15 membros, todos com veto','5 membros, sem poder especial'], correct:1, ex:'EUA, Rússia, China, Reino Unido e França.'},
+  {q:'O que motivou a Doutrina Bush e o "Eixo do Mal" em 2002?', opts:['A Crise dos Mísseis de 1962','Os atentados de 11 de setembro de 2001 e a Guerra ao Terror','A queda do Muro de Berlim','A crise econômica de 2008'], correct:1, ex:'Eixo do Mal: Irã, Iraque e Coreia do Norte.'},
+  {q:'Qual a principal função do G20?', opts:['Promover acordos militares','Discutir problemas econômico-financeiros entre países ricos e emergentes','Substituir a ONU','Financiar apenas países da África'], correct:1, ex:'Ganhou força após a crise de 2008.'},
+  {q:'O banco de desenvolvimento criado pelos BRICS tem sede em qual cidade?', opts:['Nova York','Brasília','Xangai','Moscou'], correct:2, ex:'Financia infraestrutura em países emergentes e pobres.'},
+  {q:'Na globalização, o que são "fixos"?', opts:['Pessoas que migram entre países','Estruturas localizadas no território, como portos e aeroportos','Investimentos especulativos','Notícias que circulam na internet'], correct:1, ex:'Fluxos são o que circula entre os fixos.'},
+  {q:'Qual a diferença entre capital produtivo e capital especulativo?', opts:['Produtivo é curto prazo; especulativo é longo prazo','Produtivo gera fábricas/filiais (longo prazo); especulativo é volátil e de curto prazo','Não há diferença','Especulativo sempre vem do governo'], correct:1, ex:'Especulativo: compra de ações e títulos públicos.'},
+  {q:'O que a Divisão Internacional do Trabalho (DIT) atual tende a mostrar?', opts:['Todos os países exportam os mesmos produtos','Desenvolvidos exportam manufaturados/tecnologia; em desenvolvimento exportam básicos/commodities','Em desenvolvimento exportam apenas tecnologia','Não existe mais DIT'], correct:1, ex:'Com exceções: EUA, Canadá e Austrália também exportam commodities.'},
+  {q:'O IDH é calculado a partir de quais três dimensões?', opts:['Renda, segurança e lazer','Saúde, educação e renda','População, território e PIB','Exportação, importação e câmbio'], correct:1, ex:'Saúde = expectativa de vida; Educação = anos de estudo.'},
+  {q:'O que significa um Índice de Gini próximo de 1?', opts:['Igualdade total de renda','Desigualdade máxima de renda','Alto IDH','Baixa inflação'], correct:1, ex:'Gini 0 = igualdade total; Gini 1 = desigualdade máxima.'}
+];
+
+let quizScore = 0, quizAnswered = 0;
+function renderQuiz(){
+  quizScore = 0; quizAnswered = 0;
+  document.getElementById('quizScore').textContent = '0';
+  document.getElementById('quizTotal').textContent = quizData.length;
+  const el = document.getElementById('quizGrid');
+  el.innerHTML = quizData.map((q,qi) => `
+    <div class="q-item reveal" style="--i:${qi}">
+      <div class="q-text">${qi+1}. ${q.q}</div>
+      <div class="q-opts">
+        ${q.opts.map((o,oi) => `<button class="q-opt" onclick="answerQuiz(${qi},${oi},this)">${o}</button>`).join('')}
+      </div>
+      <div class="q-explain" id="ex-${qi}">${q.ex}</div>
+    </div>`).join('');
+}
+function answerQuiz(qi, oi, btn){
+  const item = quizData[qi];
+  const parent = btn.closest('.q-item');
+  if(parent.dataset.answered) return;
+  parent.dataset.answered = 'true';
+  quizAnswered++;
+  const buttons = parent.querySelectorAll('.q-opt');
+  buttons.forEach(b => b.disabled = true);
+  if(oi === item.correct){
+    btn.classList.add('correct');
+    quizScore++;
+  } else {
+    btn.classList.add('wrong');
+    buttons[item.correct].classList.add('correct');
+  }
+  document.getElementById('ex-'+qi).classList.add('show');
+  document.getElementById('quizScore').textContent = quizScore;
+}
+renderQuiz();
+</script>
+</body>
+</html>
